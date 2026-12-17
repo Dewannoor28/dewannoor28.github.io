@@ -118,12 +118,15 @@
     {title:'Welfare Outreach',image:'assets/images/gallery-welfare.webp'},
     {title:'Student Leadership',image:'assets/images/gallery-computer-society.webp'}
   ];
-  function gallery(){
+  async function gallery(){
     const grid=$('#gallery-v9-grid');if(!grid)return;
+    const candidates=D.conferenceGallery||[];
+    const ready=await Promise.all(candidates.map(x=>new Promise(resolve=>{const image=new Image();const timer=setTimeout(()=>resolve(null),5000);image.onload=()=>{clearTimeout(timer);resolve(x);};image.onerror=()=>{clearTimeout(timer);resolve(null);};image.src=x.image;})));
     // Use the original site's captions, achievement notes and role records;
     // a photo without verified details receives only a neutral caption.
     const photos=[], seen=new Set();
     const sources=[
+      ...ready.filter(Boolean),
       ...(D.gallery||[]),
       ...(D.achievements||[]),
       ...(D.heroSlides||[]),
