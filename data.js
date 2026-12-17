@@ -875,3 +875,28 @@ window.PORTFOLIO_DATA.conferenceGallery = [
  if(p){p.status="Accepted & Presented";d.conferenceMilestones.push({name:"IEEE SPICSCON 2026",fullName:"5th IEEE International Conference on Signal Processing, Information, Communication and Systems",date:"13–14 August 2026",location:"BAUET, Natore, Bangladesh",title:p.title,role:"Third author and presenter",paperId:"937"});}
  d.hero.highlights=[{value:String(d.publications.filter(p=>p.status==="Published").length),label:"Published papers"},{value:String(d.publications.filter(p=>/conference/i.test(p.type)&&/accepted|presented/i.test(p.status)).length),label:"Accepted / presented conference papers"},{value:"3.86",label:"B.Sc. CGPA / 4.00"}];
 })();
+
+/* Conference albums and publication totals — 17 December 2026. */
+(()=>{
+ const d=window.PORTFOLIO_DATA;
+ const albums=[
+  {id:"icrpset",name:"ICRPSET 2026",date:"8–9 December 2026",location:"University of Rajshahi",cover:"assets/images/icrpset-2026-presentation.webp"},
+  {id:"icmime",name:"ICMIME 2026",date:"9–11 December 2026",location:"RUET",cover:"assets/images/icmime-2026-presentation.webp"},
+  {id:"spicscon",name:"IEEE SPICSCON 2026",date:"13–14 August 2026",location:"BAUET, Natore",cover:"assets/images/spicscon-conference-group-2026.webp"}
+ ];
+ d.conferenceAlbums=albums;
+ const isCert=x=>/\/certificate-/.test(x.image||"");
+ d.conferenceGallery.sort((a,b)=>Number(isCert(a))-Number(isCert(b)));
+ const existing=new Set(d.conferenceGallery.map(x=>x.image));
+ for(const x of d.gallery.filter(x=>/spicscon/i.test(x.title+" "+x.image)))if(!existing.has(x.image)){d.conferenceGallery.push({...x,year:"2026"});existing.add(x.image);}
+ const published=d.publications.filter(p=>p.status==="Published");
+ const accepted=d.publications.filter(p=>/accepted/i.test(p.status)&&p.status!=="Published");
+ const journals=list=>list.filter(p=>/journal/i.test(p.type)).length;
+ const conferences=list=>list.filter(p=>/conference/i.test(p.type)).length;
+ d.hero.highlights=[
+ {value:String(published.length),label:"Published papers · "+journals(published)+" journal, "+conferences(published)+" conference"},
+ {value:String(accepted.length),label:"Accepted papers · "+conferences(accepted)+" conference, "+journals(accepted)+" conditional journal"},
+ {value:"3.86",label:"B.Sc. CGPA / 4.00"}
+ ];
+ d.publicationTotals={published:published.length,publishedJournals:journals(published),publishedConferences:conferences(published),accepted:accepted.length,acceptedConferences:conferences(accepted),acceptedJournals:journals(accepted),presentedOnly:d.publications.filter(p=>/^Presented/i.test(p.status)).length};
+})();
