@@ -385,7 +385,20 @@
   }
 
 
-  const renderMetrics=()=>{const el=$('#hero-metrics');if(!el)return;el.innerHTML=D.hero.highlights.map(x=>`<div class="metric"><strong data-count="${esc(x.value)}">0</strong><span>${esc(x.label)}</span></div>`).join('');const animate=n=>{const raw=n.dataset.count,target=parseFloat(raw);if(Number.isNaN(target)){n.textContent=raw;return}const dur=900,t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/dur),v=target*p;n.textContent=raw.includes('.')?v.toFixed(2):Math.round(v);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};if(!('IntersectionObserver' in window)){ $$('[data-count]').forEach(animate); return; }const counterIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;animate(e.target);counterIO.unobserve(e.target)}),{threshold:.5});$$('[data-count]').forEach(x=>counterIO.observe(x))};
+  // Render final metric values directly; avoid zero flash and frame-by-frame text reflow.
+  const renderMetrics=()=>{
+    const el=$('#hero-metrics');if(!el)return;
+    const rows=$$('.metric',el);
+    if(rows.length===D.hero.highlights.length){
+      rows.forEach((row,i)=>{
+        const item=D.hero.highlights[i],value=$('strong',row),label=$('span',row);
+        if(value){value.dataset.count=item.value;if(value.textContent!==String(item.value))value.textContent=item.value;}
+        if(label&&label.textContent!==item.label)label.textContent=item.label;
+      });
+    }else{
+      el.innerHTML=D.hero.highlights.map(x=>`<div class="metric"><strong data-count="${esc(x.value)}">${esc(x.value)}</strong><span>${esc(x.label)}</span></div>`).join('');
+    }
+  };
 
   const renderMarquee=()=>{const el=$('#marquee-track');if(!el)return;const words=D.about.focusAreas;el.innerHTML=[...words,...words].map(x=>`<span>${esc(x)}</span>`).join('')};
   const renderResearchRows=(target='#research-rows', limit=null)=>{const el=$(target);if(!el)return;const rows=(limit?D.researchStory.steps.slice(0,limit):D.researchStory.steps);el.innerHTML=rows.map(s=>`<article class="research-row"><div class="num">${esc(s.number)}</div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></article>`).join('')};
