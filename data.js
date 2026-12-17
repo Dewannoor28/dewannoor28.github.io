@@ -760,3 +760,98 @@ window.PORTFOLIO_DATA = PORTFOLIO_DATA;
     {name:"ICMIME 2026",fullName:"7th International Conference on Mechanical, Industrial and Materials Engineering",date:"10 December 2026 (conference: 9–11 December)",location:"Rajshahi University of Engineering & Technology (RUET), Bangladesh",title:"ThermoFlow-MTL: A Multi-Task Learning Surrogate for Thermo-Hydraulic Optimization in Porous Wavy Channels",role:"Fourth author and presenter",paperId:"306",supervisor:"Subrata Kumer Paul",session:"Technical Session XI — Thermal Engineering"}
   ];
 })();
+
+/* Original conference photographs; displayed once the matching assets are uploaded. */
+window.PORTFOLIO_DATA.conferenceGallery = [
+  {
+    "title": "ICRPSET 2026 — Research Presentation",
+    "caption": "Presenting our cross-domain action recognition research (Paper 295) at the University of Rajshahi.",
+    "category": "Research",
+    "year": "2026",
+    "image": "assets/images/icrpset-2026-presentation.webp"
+  },
+  {
+    "title": "ICRPSET 2026 — Research Discussion",
+    "caption": "Explaining experimental results during the conference presentation.",
+    "category": "Research",
+    "year": "2026",
+    "image": "assets/images/icrpset-2026-presentation-audience.webp"
+  },
+  {
+    "title": "ICRPSET 2026 — Certificate Receiving",
+    "caption": "Receiving a conference certificate after the research presentation.",
+    "category": "Research",
+    "year": "2026",
+    "image": "assets/images/icrpset-2026-certificate-moment.webp"
+  },
+  {
+    "title": "ICRPSET 2026 — Session Group",
+    "caption": "A group photograph with fellow conference participants.",
+    "category": "Research",
+    "year": "2026",
+    "image": "assets/images/icrpset-2026-session-group.webp"
+  },
+  {
+    "title": "ICRPSET 2026 — Conference Visit",
+    "caption": "A selected photograph at the University of Rajshahi conference venue.",
+    "category": "Research",
+    "year": "2026",
+    "image": "assets/images/icrpset-2026-banner.webp"
+  },
+  {
+    "title": "ICRPSET 2026 — Conference Team",
+    "caption": "A group photograph at the conference venue.",
+    "category": "Research",
+    "year": "2026",
+    "image": "assets/images/icrpset-2026-outdoor-group.webp"
+  },
+  {
+    "title": "ICRPSET 2026 — Academic Networking",
+    "caption": "A conference photograph with researchers and colleagues.",
+    "category": "Research",
+    "year": "2026",
+    "image": "assets/images/icrpset-2026-researchers.webp"
+  },
+  {
+    "title": "ICRPSET 2026 — Conference Memories",
+    "caption": "An informal moment with fellow conference participants.",
+    "category": "Research",
+    "year": "2026",
+    "image": "assets/images/icrpset-2026-candid.webp"
+  },
+  {
+    "title": "ICMIME 2026 — Research Presentation",
+    "caption": "Presenting ThermoFlow-MTL (Paper 306) during Technical Session XI, Thermal Engineering, at RUET.",
+    "category": "Research",
+    "year": "2026",
+    "image": "assets/images/icmime-2026-presentation.webp"
+  },
+  {
+    "title": "ICMIME 2026 — Presenter",
+    "caption": "A candid moment from the thermal engineering session.",
+    "category": "Research",
+    "year": "2026",
+    "image": "assets/images/icmime-2026-presentation-candid.webp"
+  },
+  {
+    "title": "ICMIME 2026 — Certificate Receiving",
+    "caption": "Receiving a certificate at the conference.",
+    "category": "Research",
+    "year": "2026",
+    "image": "assets/images/icmime-2026-certificate-moment.webp"
+  },
+  {
+    "title": "ICMIME 2026 — Conference Venue",
+    "caption": "A group photograph at the RUET conference venue.",
+    "category": "Research",
+    "year": "2026",
+    "image": "assets/images/icmime-2026-banner.webp"
+  },
+  {
+    "title": "ICMIME 2026 — Presentation Milestone",
+    "caption": "A photograph with conference certificates.",
+    "category": "Research",
+    "year": "2026",
+    "image": "assets/images/icmime-2026-certificates.webp"
+  }
+];
