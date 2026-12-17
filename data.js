@@ -855,3 +855,23 @@ window.PORTFOLIO_DATA.conferenceGallery = [
     "image": "assets/images/icmime-2026-certificates.webp"
   }
 ];
+
+/* Certificate-backed conference updates, December 2026. */
+(()=>{
+ const d=window.PORTFOLIO_DATA;
+ const title="Multi-Label Chest Radiograph Classification with Task-Weighted DenseNet-121: A Multi-Source Study";
+ if(!d.publications.some(p=>p.title===title))d.publications.splice(3,0,{status:"Accepted & Presented",year:"2026",type:"ICMIME 2026 Conference Paper",title,venue:"7th ICMIME 2026 · Paper ID 382 · 9–11 December 2026 · RUET",authors:"Dr. Shahajada Mahmudul Hasan; Dewan Nafiul Islam Noor; Md. Ashiqur Rahman Ashik",role:"Second author and presenter; proceedings publication pending confirmation.",summary:"Multi-source study of multi-label chest radiograph classification using task-weighted DenseNet-121.",doi:"",github:"",tags:["Healthcare AI","Chest Radiography","DenseNet-121","Multi-Label Classification"]});
+ const records=[
+ {id:"306",title:"ICMIME 2026 — Certificate of Presentation (Paper 306)",image:"assets/images/certificate-icmime-306.webp",description:"ThermoFlow-MTL; 9–11 December 2026, Faculty of Mechanical Engineering, RUET.",kind:"Presentation certificate"},
+ {id:"295",title:"ICRPSET 2026 — Certificate of Participation",image:"assets/images/certificate-icrpset-2026.webp",description:"Conference participation, 8–9 December 2026, Faculty of Engineering, University of Rajshahi. This certificate does not specify a paper.",kind:"Participation certificate"},
+ {id:"937",title:"IEEE SPICSCON 2026 — Certificate of Presentation (Paper 937)",image:"assets/images/certificate-spicscon-937.webp",description:"PG-SpecTwin; 13–14 August 2026, BAUET, Natore.",kind:"Presentation certificate"},
+ {id:"382",title:"ICMIME 2026 — Certificate of Presentation (Paper 382)",image:"assets/images/certificate-icmime-382.webp",description:"Multi-Label Chest Radiograph Classification with Task-Weighted DenseNet-121; 9–11 December 2026, RUET.",kind:"Presentation certificate"}
+ ];
+ for(const c of records){const p=d.publications.find(p=>new RegExp("Paper ID "+c.id+"\\b").test(p.venue));if(p){p.certificate=c.image;p.certificateLabel=c.kind;}}
+ d.conferenceGallery.unshift(...records.map(c=>({title:c.title,image:c.image,caption:c.description,category:"Research",year:"2026",subtitle:c.kind})));
+ d.achievements.unshift(...records.map(c=>({title:c.title,subtitle:c.kind,description:c.description,image:c.image})));
+ d.conferenceMilestones.push({name:"ICMIME 2026",fullName:"7th International Conference on Mechanical, Industrial and Materials Engineering",date:"9–11 December 2026",location:"RUET, Bangladesh",title,role:"Second author and presenter",paperId:"382"});
+ const p=d.publications.find(p=>/Paper ID 937\b/.test(p.venue));
+ if(p){p.status="Accepted & Presented";d.conferenceMilestones.push({name:"IEEE SPICSCON 2026",fullName:"5th IEEE International Conference on Signal Processing, Information, Communication and Systems",date:"13–14 August 2026",location:"BAUET, Natore, Bangladesh",title:p.title,role:"Third author and presenter",paperId:"937"});}
+ d.hero.highlights=[{value:String(d.publications.filter(p=>p.status==="Published").length),label:"Published papers"},{value:String(d.publications.filter(p=>/conference/i.test(p.type)&&/accepted|presented/i.test(p.status)).length),label:"Accepted / presented conference papers"},{value:"3.86",label:"B.Sc. CGPA / 4.00"}];
+})();
