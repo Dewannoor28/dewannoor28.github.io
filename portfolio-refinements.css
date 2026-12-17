@@ -351,3 +351,21 @@ body[data-page="home"] #about .about-prose > p:first-child{
 @media(max-width:980px){
   body[data-page="home"] #about .about-grid{grid-template-columns:minmax(0,1fr)}
 }
+
+/* Homepage section rhythm only: reduce combined vertical gaps, retain internal spacing. */
+body[data-page="home"] main > section.section{
+  padding-top:39px;
+  padding-bottom:39px;
+}
+@media(max-width:980px){
+  body[data-page="home"] main > section.section{
+    padding-top:29px;
+    padding-bottom:29px;
+  }
+}
+@media(max-width:650px){
+  body[data-page="home"] main > section.section{
+    padding-top:21px;
+    padding-bottom:21px;
+  }
+}
