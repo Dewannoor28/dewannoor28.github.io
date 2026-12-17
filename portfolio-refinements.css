@@ -202,3 +202,20 @@ body[data-page="home"] #leadership-grid>.media-card h3{font-size:1.05rem;line-he
   body[data-page="gallery"] .gallery-modal-content{padding:15px 16px 20px}
   body[data-page="gallery"] .gallery-modal-description{font-size:.88rem}
 }
+
+/* Conference albums: reuse the existing gallery cards and theme. */
+.conference-milestone-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.conference-milestone-card{margin:0;min-width:0;display:flex;flex-direction:column}
+.conference-cover-link{display:block;margin:-8px -8px 16px;border-radius:13px;overflow:hidden;background:var(--panel2)}
+.conference-cover-link img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center}
+.conference-cover-link[href$="#icrpset"] img,.conference-album-card[data-album="icrpset"] img{object-position:72% center}
+.conference-milestone-card .new-paper-link{grid-template-columns:1fr;gap:4px;overflow-wrap:anywhere}
+.conference-milestone-card .actions{margin-top:auto;padding-top:12px}
+.conference-album-card .conference-album-count{color:var(--accent);font-weight:700}
+.conference-album-toolbar{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:0 0 20px;padding:0 0 12px;border-bottom:1px solid var(--line)}
+.conference-album-toolbar[hidden]{display:none}
+.conference-album-toolbar h2{margin:0;font-size:1.4rem}
+.conference-album-toolbar p{margin:3px 0 0;color:var(--muted);font-size:.85rem}
+.conference-certificate-card img{object-fit:contain;background:var(--panel2)}
+@media(max-width:900px){.conference-milestone-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.conference-milestone-grid{grid-template-columns:1fr}}
