@@ -277,12 +277,16 @@ body[data-page="home"] .intro-type-char{
 @media(prefers-reduced-motion:reduce){
   body[data-page="home"] .intro-type-char{animation:none!important;opacity:1!important;visibility:visible!important}
 }
-/* Keep the two name rows inside the narrower tablet hero column. */
-@media(min-width:820px) and (max-width:1100px){
-  body[data-page="home"] #hero-name{white-space:normal!important;font-size:clamp(2.5rem,4.6vw,3.7rem)!important}
-  body[data-page="home"] #hero-name .mobile-name-break{display:block!important}
+
+/* One-line name across desktop, tablet and mobile; fit only the heading. */
+body[data-page="home"] #hero-name{
+  white-space:nowrap!important;
+  font-size:var(--hero-name-fit,clamp(1.1rem,4.35vw,5.3rem))!important;
+}
+body[data-page="home"] #hero-name .mobile-name-break{display:none!important}
+@media(max-width:819px){
+  body[data-page="home"] #hero-name{font-size:var(--hero-name-fit,clamp(1.1rem,6.3vw,3.8rem))!important}
 }
 @media(max-width:420px){
-  body[data-page="home"] #hero-name{font-size:clamp(1.75rem,9.5vw,3rem)!important}
   body[data-page="home"] .intro-type-word{max-width:100%;white-space:normal;overflow-wrap:anywhere}
 }

@@ -352,6 +352,38 @@
     }
   };
   animateHeroIntro();
+  // Fit the single-line name to its actual column, including when fonts finish loading.
+  if(page==='home'){
+    const name=$('#hero-name');
+    if(name){
+      let queued=false,lastWidth=-1;
+      const fitName=()=>{
+        queued=false;
+        const available=name.clientWidth;
+        if(!available)return;
+        name.style.removeProperty('--hero-name-fit');
+        const size=parseFloat(getComputedStyle(name).fontSize);
+        const range=document.createRange();
+        range.selectNodeContents(name);
+        const needed=range.getBoundingClientRect().width;
+        if(needed>available-2 && size>0){
+          name.style.setProperty('--hero-name-fit',Math.floor(size*(available-2)/needed*10)/10+'px');
+        }
+      };
+      const scheduleFit=()=>{if(!queued){queued=true;requestAnimationFrame(fitName);}};
+      fitName();
+      if('ResizeObserver' in window){
+        const observer=new ResizeObserver(()=>{
+          const width=name.clientWidth;
+          if(width!==lastWidth){lastWidth=width;scheduleFit();}
+        });
+        observer.observe(name);
+      }
+      addEventListener('resize',scheduleFit,{passive:true});
+      if(document.fonts?.ready)document.fonts.ready.then(scheduleFit);
+    }
+  }
+
 
   const renderMetrics=()=>{const el=$('#hero-metrics');if(!el)return;el.innerHTML=D.hero.highlights.map(x=>`<div class="metric"><strong data-count="${esc(x.value)}">0</strong><span>${esc(x.label)}</span></div>`).join('');const animate=n=>{const raw=n.dataset.count,target=parseFloat(raw);if(Number.isNaN(target)){n.textContent=raw;return}const dur=900,t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/dur),v=target*p;n.textContent=raw.includes('.')?v.toFixed(2):Math.round(v);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};if(!('IntersectionObserver' in window)){ $$('[data-count]').forEach(animate); return; }const counterIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;animate(e.target);counterIO.unobserve(e.target)}),{threshold:.5});$$('[data-count]').forEach(x=>counterIO.observe(x))};
 
