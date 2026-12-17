@@ -323,7 +323,7 @@ const PORTFOLIO_DATA = {
       title: "Jr. Mobile Application Security Analyst (Intern)",
       organization: "Byte Capsule",
       location: "Remote",
-      period: "03 October 2026 – 05 December 2026",
+      period: "03 October 2026 – 20 December 2026",
       type: "Cybersecurity Internship",
       bullets: [
         "Selected for a remote mobile application security internship focused on supervised Android and iOS security assessment workflows.",
