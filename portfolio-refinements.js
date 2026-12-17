@@ -89,10 +89,13 @@
   }
   function conferenceMilestones(){
     const page=document.body.dataset.page;
-    if(!['home','research'].includes(page)||!D.conferenceMilestones?.length||$('#conference-milestones'))return;
+    if(!['home','research'].includes(page)||!D.conferenceAlbums?.length||$('#conference-milestones'))return;
     const main=$('main');if(!main)return;
     const section=document.createElement('section');section.className='section';section.id='conference-milestones';
-    section.innerHTML='<div class="container"><div class="section-head"><div><div class="section-tag">2026 / RESEARCH</div><h2 class="section-title">Recent academic <em>milestones.</em></h2></div><p class="section-lead">Selected international conference presentations and certificates.</p></div><div class="conference-milestone-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px">'+D.conferenceMilestones.map(m=>'<article class="recent-accepted-panel" style="margin:0;min-width:0"><h3>'+esc(m.name)+' <span>Presented</span></h3><p>'+esc(m.fullName)+'</p><p><small>'+esc(m.date)+' · '+esc(m.location)+'</small></p><a class="new-paper-link" href="publication.html?id='+encodeURIComponent(slug(m.title))+'"><span>Paper '+esc(m.paperId)+' · '+esc(m.role)+'</span><strong>'+esc(m.title)+'</strong><small>Accepted &amp; Presented</small></a>'+(m.session?'<p><small>'+esc(m.session)+'</small></p>':'')+(m.supervisor?'<p><small>Research supervisor: '+esc(m.supervisor)+'</small></p>':'')+'<div class="actions"><a class="btn ghost" href="publication.html?id='+encodeURIComponent(slug(m.title))+'">Paper details</a>'+((D.publications.find(p=>p.title===m.title)||{}).certificate?'<a class="btn ghost" target="_blank" rel="noopener" href="'+esc(D.publications.find(p=>p.title===m.title).certificate)+'">View certificate</a>':'')+'</div></article>').join('')+'</div></div>';
+    section.innerHTML='<div class="container"><div class="section-head"><div><div class="section-tag">2026 / RESEARCH</div><h2 class="section-title">Recent academic <em>milestones.</em></h2></div><p class="section-lead">International conference presentations, research discussions and academic networking.</p></div><div class="conference-milestone-grid">'+D.conferenceAlbums.map(album=>{
+      const papers=D.conferenceMilestones.filter(m=>m.name.toLowerCase().includes(album.id));
+      return '<article class="recent-accepted-panel conference-milestone-card"><a class="conference-cover-link" href="gallery.html#'+esc(album.id)+'"><img src="'+esc(album.cover)+'" alt="'+esc(album.name)+' conference photograph" loading="lazy" decoding="async"></a><h3>'+esc(album.name)+'</h3><p><small>'+esc(album.date)+' · '+esc(album.location)+'</small></p>'+papers.map(m=>'<a class="new-paper-link" href="publication.html?id='+encodeURIComponent(slug(m.title))+'"><span>Paper '+esc(m.paperId)+' · '+esc(m.role)+'</span><strong>'+esc(m.title)+'</strong><small>Presented</small></a>').join('')+'<div class="actions"><a class="btn ghost" href="gallery.html#'+esc(album.id)+'">Explore conference album →</a></div></article>';
+    }).join('')+'</div></div>';
     const anchor=page==='home'?$('#publication-list')?.closest('section'):$('.page-hero',main);
     if(anchor)anchor.after(section);else main.appendChild(section);
   }
@@ -119,73 +122,71 @@
     {title:'Welfare Outreach',image:'assets/images/gallery-welfare.webp'},
     {title:'Student Leadership',image:'assets/images/gallery-computer-society.webp'}
   ];
-  async function gallery(){
+  function gallery(){
     const grid=$('#gallery-v9-grid');if(!grid)return;
-    const candidates=D.conferenceGallery||[];
-    const ready=await Promise.all(candidates.map(x=>new Promise(resolve=>{const image=new Image();const timer=setTimeout(()=>resolve(null),5000);image.onload=()=>{clearTimeout(timer);resolve(x);};image.onerror=()=>{clearTimeout(timer);resolve(null);};image.src=x.image;})));
-    // Use the original site's captions, achievement notes and role records;
-    // a photo without verified details receives only a neutral caption.
-    const photos=[], seen=new Set();
-    const sources=[
-      ...ready.filter(Boolean),
-      ...(D.gallery||[]),
-      ...(D.achievements||[]),
-      ...(D.heroSlides||[]),
-      ...(D.leadership||[]),
-      ...(D.photoReel||[]),
-      ...morePhotos
-    ];
+    const albums=D.conferenceAlbums||[];
+    const photos=[],seen=new Set();
+    const sources=[...(D.conferenceGallery||[]),...(D.gallery||[]),...(D.achievements||[]),...(D.heroSlides||[]),...(D.leadership||[]),...(D.photoReel||[]),...morePhotos];
+    const albumOf=x=>albums.find(a=>(String(x.title||'')+' '+String(x.image||'')).toLowerCase().includes(a.id))?.id||'';
     for(const x of sources){
-      if(!x?.image || seen.has(x.image) || /mind.?storm|photo.?media/i.test((x.title||x.organization||'')+' '+x.image))continue;
+      if(!x?.image||seen.has(x.image)||/mind.?storm|photo.?media/i.test((x.title||x.organization||'')+' '+x.image))continue;
       seen.add(x.image);
-      const category=gallCategory(x);
       const title=x.title||x.organization||'Portfolio Moment';
-      const description=x.caption||x.description||(
-        x.category==='Research'?'A selected photograph from my academic research activities.':
-        'A photograph from my portfolio journey, included in this gallery of research, leadership and campus memories.'
-      );
-      const role=x.currentRole ? x.currentRole+(x.period?' · '+x.period:'') : (x.subtitle||'');
-      const year=String(x.year||((x.period||'').match(/\b20\d{2}\b/g)||[]).slice(-1)[0]||((title).match(/\b20\d{2}\b/)||[])[0]||'');
-      photos.push({image:x.image,title,category,description,year,role});
+      const category=gallCategory(x);
+      const description=x.caption||x.description||'A selected photograph from my research, leadership and campus journey.';
+      const role=x.currentRole?x.currentRole+(x.period?' · '+x.period:''):(x.subtitle||'');
+      const year=String(x.year||((x.period||'').match(/\b20\d{2}\b/g)||[]).slice(-1)[0]||title.match(/\b20\d{2}\b/)?.[0]||'');
+      photos.push({image:x.image,title,category,description,year,role,album:albumOf(x)});
     }
-    const modal=$('#gallery-v9-modal'),preview=$('#gallery-v9-preview'),
-      caption=$('#gallery-v9-caption'),description=$('#gallery-v9-description'),
-      meta=$('#gallery-v9-meta'),roleText=$('#gallery-v9-role');
-    let activeTrigger=null;
-    const render=(category='All')=>{
-      const selected=photos.filter(x=>category==='All'||category===x.category);
-      grid.innerHTML=selected.map(x=>{
-        const i=photos.indexOf(x);
-        return '<button class="gallery-v9-card" type="button" data-gallery-index="'+i+'" aria-label="View photo details: '+esc(x.title)+'">'+
-        '<img src="'+esc(x.image)+'" alt="'+esc(x.title)+'" loading="lazy" decoding="async">'+
-        '<strong>'+esc(x.title)+'</strong><small>'+esc(x.category)+'</small></button>';
-      }).join('');
-    };
-    render();
-    $$('.gallery-filter').forEach(btn=>btn.addEventListener('click',()=>{
-      $$('.gallery-filter').forEach(x=>x.classList.remove('active'));
-      btn.classList.add('active');render(btn.dataset.filter||'All');
-    }));
+    const isCertificate=x=>/\/certificate-/.test(x.image);
+    const ordered=list=>[...list].sort((a,b)=>Number(isCertificate(a))-Number(isCertificate(b)));
+    const albumPhotos=id=>ordered(photos.filter(x=>x.album===id));
+    const controls=$('.gallery-controls');
+    const toolbar=document.createElement('div');toolbar.className='conference-album-toolbar';toolbar.hidden=true;grid.before(toolbar);
+    const modal=$('#gallery-v9-modal'),preview=$('#gallery-v9-preview'),caption=$('#gallery-v9-caption'),description=$('#gallery-v9-description'),meta=$('#gallery-v9-meta'),roleText=$('#gallery-v9-role');
+    let activeTrigger=null,activeFilter='All';
+    const photoCard=x=>'<button class="gallery-v9-card'+(isCertificate(x)?' conference-certificate-card':'')+'" type="button" data-gallery-index="'+photos.indexOf(x)+'" aria-label="View photo details: '+esc(x.title)+'"><img src="'+esc(x.image)+'" alt="'+esc(x.title)+'" loading="lazy" decoding="async"><strong>'+esc(x.title)+'</strong><small>'+esc(x.category)+'</small></button>';
+    const albumCard=a=>'<button class="gallery-v9-card conference-album-card" type="button" data-album="'+esc(a.id)+'" aria-label="Open '+esc(a.name)+' photo album"><img src="'+esc(a.cover)+'" alt="'+esc(a.name)+' conference photograph" loading="eager" decoding="async"><strong>'+esc(a.name)+'</strong><small>'+esc(a.date)+' · '+esc(a.location)+'</small><small class="conference-album-count">'+albumPhotos(a.id).length+' photos &amp; certificates · Open album →</small></button>';
+    function render(){
+      const id=location.hash.slice(1).toLowerCase(),album=albums.find(a=>a.id===id);
+      if(album){
+        toolbar.hidden=false;toolbar.innerHTML='<button type="button" class="gallery-filter" data-back-albums>← All gallery</button><div><h2>'+esc(album.name)+'</h2><p>'+esc(album.date)+' · '+esc(album.location)+' · '+albumPhotos(id).length+' items</p></div>';
+        grid.innerHTML=albumPhotos(id).map(photoCard).join('');
+        return;
+      }
+      toolbar.hidden=true;toolbar.innerHTML='';
+      const showAlbums=activeFilter==='All'||activeFilter==='Research & Conferences';
+      const selected=ordered(photos.filter(x=>(activeFilter==='All'||x.category===activeFilter)&&(!showAlbums||!x.album)));
+      grid.innerHTML=(showAlbums?albums.map(albumCard).join(''):'')+selected.map(photoCard).join('');
+    }
+    function selectAlbum(id){
+      const hash=id?'#'+id:'';
+      if(location.hash===hash){render();return;}
+      history.pushState(null,'',location.pathname+location.search+hash);render();
+    }
+    controls?.addEventListener('click',e=>{
+      const btn=e.target.closest('.gallery-filter');if(!btn)return;
+      activeFilter=btn.dataset.filter||'All';
+      $$('.gallery-filter',controls).forEach(x=>{x.classList.toggle('active',x===btn);x.setAttribute('aria-pressed',String(x===btn));});
+      selectAlbum('');
+    });
+    toolbar.addEventListener('click',e=>{if(e.target.closest('[data-back-albums]'))selectAlbum('');});
+    window.addEventListener('popstate',render);window.addEventListener('hashchange',render);
     grid.addEventListener('click',e=>{
-      const card=e.target.closest('.gallery-v9-card');
-      if(!card||!modal||!preview)return;
-      const item=photos[Number(card.dataset.galleryIndex)];
-      if(!item)return;
-      activeTrigger=card;
-      preview.src=item.image;preview.alt=item.title;
+      const album=e.target.closest('[data-album]');if(album){selectAlbum(album.dataset.album);toolbar.scrollIntoView({block:'nearest'});return;}
+      const card=e.target.closest('[data-gallery-index]');if(!card||!modal||!preview)return;
+      const item=photos[Number(card.dataset.galleryIndex)];if(!item)return;
+      activeTrigger=card;preview.src=item.image;preview.alt=item.title;
       if(caption)caption.textContent=item.title;
       if(description)description.textContent=item.description;
       if(meta)meta.textContent=item.category+(item.year?' · '+item.year:'');
-      if(roleText){
-        roleText.textContent=item.role||'';
-        roleText.hidden=!item.role;
-      }
+      if(roleText){roleText.textContent=item.role||'';roleText.hidden=!item.role;}
       if(!modal.open)modal.showModal();
     });
     $('#gallery-v9-close')?.addEventListener('click',()=>modal?.close());
     modal?.addEventListener('click',e=>{if(e.target===modal)modal.close();});
-    modal?.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.open){e.preventDefault();modal.close();}});
-    modal?.addEventListener('close',()=>{activeTrigger?.focus({preventScroll:true});});
+    modal?.addEventListener('close',()=>activeTrigger?.focus({preventScroll:true}));
+    render();
   }
   function leadership(){
     const target=$('#leadership-v9-timeline');if(!target)return;
