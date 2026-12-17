@@ -320,36 +320,55 @@
 
   // Lightweight one-shot typing: reserve the final layout and reveal existing characters.
   const animateHeroIntro=()=>{
-    if(page!=='home'||mq('(prefers-reduced-motion: reduce)').matches)return;
+    if(page!=='home')return;
     const name=$('#hero-name'), phrase=$('#kinetic-phrase');
     if(!name)return;
-    let delay=90;
+    const letters=[];
+    let delay=120;
     const reveal=(word,step)=>{
       const value=word.textContent;
       const fragment=document.createDocumentFragment();
       for(const ch of value){
         const span=document.createElement('span');
         span.className='intro-type-char';
-        span.style.setProperty('--intro-type-delay',delay+'ms');
         span.textContent=ch;
+        // Explicit visibility works even if a global stylesheet disables CSS animation.
+        span.style.setProperty('animation','none','important');
+        span.style.setProperty('visibility','hidden','important');
+        span.style.setProperty('opacity','0','important');
+        letters.push({span,at:delay});
         fragment.append(span);
         delay+=step;
       }
       word.replaceChildren(fragment);
     };
-    $$('.typed-name-word',name).forEach(word=>{reveal(word,65);delay+=85;});
+    $$('.typed-name-word',name).forEach(word=>{reveal(word,75);delay+=95;});
     if(phrase){
-      delay+=120;
+      delay+=180;
       const words=phrase.textContent.trim().split(/\s+/);
       const fragment=document.createDocumentFragment();
       words.forEach((value,i)=>{
         if(i)fragment.append(document.createTextNode(' '));
         const word=document.createElement('span');
-        word.className='intro-type-word';word.textContent=value;
-        reveal(word,30);fragment.append(word);delay+=20;
+        word.className='intro-type-word';
+        word.textContent=value;
+        reveal(word,40);fragment.append(word);delay+=25;
       });
       phrase.replaceChildren(fragment);
     }
+    let index=0;
+    const started=performance.now();
+    // One finite timer chain; reserved text width prevents layout jumps.
+    const tick=()=>{
+      const elapsed=performance.now()-started;
+      while(index<letters.length&&letters[index].at<=elapsed){
+        const span=letters[index++].span;
+        span.style.setProperty('visibility','visible','important');
+        span.style.setProperty('opacity','1','important');
+      }
+      if(index<letters.length)setTimeout(tick,Math.max(0,letters[index].at-(performance.now()-started)));
+    };
+    tick();
   };
   animateHeroIntro();
   // Fit the single-line name to its actual column, including when fonts finish loading.
