@@ -624,13 +624,13 @@ window.PORTFOLIO_DATA = PORTFOLIO_DATA;
     ]
   },
   {
-    "status": "Accepted — Presentation Upcoming",
+    "status": "Accepted",
     "year": "2026",
     "type": "ICRPSET 2026 Conference Paper",
     "title": "MedTrustScore: A Reliability-Aware Framework for Evaluating Trustworthy Medical Deep Learning Models",
-    "venue": "ICRPSET 2026 · Paper ID 243 · Presentation upcoming",
+    "venue": "ICRPSET 2026 · Paper ID 243 · 8–9 December 2026",
     "authors": "Subrata Paul; Dewan Nafiul Islam Noor; Nasim Ahmed; Rakhi Rani Paul; Abu Saleh Musa Miah; Md. Ekramul Hamid",
-    "role": "Second author; accepted, presentation and proceedings pending.",
+    "role": "Second author; accepted; presentation and proceedings status not confirmed.",
     "summary": "Reliability-aware medical deep-learning evaluation addressing model uncertainty, data leakage, calibration and domain shift.",
     "doi": "",
     "github": "",
@@ -641,13 +641,13 @@ window.PORTFOLIO_DATA = PORTFOLIO_DATA;
     ]
   },
   {
-    "status": "Accepted — Presentation Upcoming",
+    "status": "Accepted",
     "year": "2026",
     "type": "ICRPSET 2026 Conference Paper",
     "title": "SmartStick-YOLO: A Multimodal Assistive Cane Fusing Edge-AI Obstacle Detection and Spatial Telemetry for the Visually Impaired",
-    "venue": "ICRPSET 2026 · Paper ID 267 · Presentation upcoming",
+    "venue": "ICRPSET 2026 · Paper ID 267 · 8–9 December 2026",
     "authors": "Md Rafiqul Islam (Rafiq); Kotha Das Puja; Aurpa Saha; Shadman Ahmed; Nasim Ahmed; Dewan Nafiul Islam Noor; Subrata Paul",
-    "role": "Sixth author; accepted, presentation and proceedings pending.",
+    "role": "Sixth author; accepted; presentation and proceedings status not confirmed.",
     "summary": "Assistive navigation cane integrating edge-AI object detection, ultrasonic ranging, GPS/GSM telemetry and emergency alerts.",
     "doi": "",
     "github": "",
@@ -658,13 +658,13 @@ window.PORTFOLIO_DATA = PORTFOLIO_DATA;
     ]
   },
   {
-    "status": "Accepted — Presentation Upcoming",
+    "status": "Accepted & Presented",
     "year": "2026",
     "type": "ICRPSET 2026 Conference Paper",
     "title": "Cross-Domain Action Recognition Under Synthetic Low-Light and Infrared-Like Degradation: A Comparative Benchmark of Spatio-Temporal Transformers and Recurrent Baselines",
-    "venue": "ICRPSET 2026 · Paper ID 295 · Presentation upcoming",
+    "venue": "ICRPSET 2026 · Paper ID 295 · 8–9 December 2026 · University of Rajshahi",
     "authors": "Dewan Nafiul Islam Noor; Nasim Ahmed; Rakhi Rani Paul; Subrata Paul",
-    "role": "First author; accepted, presentation and proceedings pending.",
+    "role": "First author and presenter; presented at ICRPSET 2026. Proceedings publication pending confirmation.",
     "summary": "Benchmark of CNN-LSTM, EfficientNet-BiGRU, Swin3D-T and MViT-V2-S on original RGB, synthetic low-light and infrared-like HMDB51 video domains.",
     "doi": "",
     "github": "",
@@ -676,13 +676,13 @@ window.PORTFOLIO_DATA = PORTFOLIO_DATA;
     ]
   },
   {
-    "status": "Accepted — Presentation Upcoming",
+    "status": "Accepted",
     "year": "2026",
     "type": "ICRPSET 2026 Conference Paper",
     "title": "A Computationally Efficient Hybrid LSTM-MobileNetV2 Architecture for Detecting ASD from Facial Image: A Benchmark Study",
-    "venue": "ICRPSET 2026 · Paper ID 326 · Presentation upcoming",
+    "venue": "ICRPSET 2026 · Paper ID 326 · 8–9 December 2026",
     "authors": "Subrata Paul; Md. Shamimul Haque; Md. Mustafizur Rahman Sarkar; Nasim Ahmed; Dewan Nafiul Islam Noor; Md. Ekramul Hamid",
-    "role": "Fifth author; accepted, presentation and proceedings pending.",
+    "role": "Fifth author; accepted; presentation and proceedings status not confirmed.",
     "summary": "Efficient MobileNetV2-LSTM facial image benchmark for ASD-related image classification; not clinically validated for diagnosis.",
     "doi": "",
     "github": "",
@@ -694,13 +694,13 @@ window.PORTFOLIO_DATA = PORTFOLIO_DATA;
     ]
   },
   {
-    "status": "Accepted — Presentation Upcoming",
+    "status": "Accepted",
     "year": "2026",
     "type": "ICRPSET 2026 Conference Paper",
     "title": "WebGaze-ASD: A Low-Cost, Real-Time Multimodal Webcam-Based Eye-Tracking Data Collection System for ASD and TD Child",
-    "venue": "ICRPSET 2026 · Paper ID 328 · Presentation upcoming",
+    "venue": "ICRPSET 2026 · Paper ID 328 · 8–9 December 2026",
     "authors": "Subrata Paul; Dewan Nafiul Islam Noor; Nasim Ahmed; Rakhi Rani Paul; Abu Saleh Musa Miah; Md. Ekramul Hamid",
-    "role": "Second author; accepted, presentation and proceedings pending.",
+    "role": "Second author; accepted; presentation and proceedings status not confirmed.",
     "summary": "Low-cost webcam-based acquisition of gaze, blink, pupil, head pose and other measures in ASD and typically developing children; validation is future work.",
     "doi": "",
     "github": "",
@@ -712,13 +712,13 @@ window.PORTFOLIO_DATA = PORTFOLIO_DATA;
     ]
   },
   {
-    "status": "Accepted — Presentation Upcoming",
+    "status": "Accepted",
     "year": "2026",
     "type": "ICRPSET 2026 Conference Paper",
     "title": "Systematic Data Auditing and Multi-Output Surrogate Modeling of Heat Exchangers Using Ensemble Learning",
-    "venue": "ICRPSET 2026 · Paper ID 546 · Presentation upcoming",
+    "venue": "ICRPSET 2026 · Paper ID 546 · 8–9 December 2026",
     "authors": "Subrata Paul; Dewan Nafiul Islam Noor; Nasim Ahmed; Zannatun Nayeem",
-    "role": "Second author; accepted, presentation and proceedings pending.",
+    "role": "Second author; accepted; presentation and proceedings status not confirmed.",
     "summary": "Leakage-aware data auditing and ensemble/multi-task learning for multi-output heat exchanger surrogate modeling.",
     "doi": "",
     "github": "",
@@ -729,13 +729,13 @@ window.PORTFOLIO_DATA = PORTFOLIO_DATA;
     ]
   },
   {
-    "status": "Accepted — Presentation Upcoming",
+    "status": "Accepted & Presented",
     "year": "2026",
     "type": "ICMIME 2026 Conference Paper",
     "title": "ThermoFlow-MTL: A Multi-Task Learning Surrogate for Thermo-Hydraulic Optimization in Porous Wavy Channels",
-    "venue": "7th ICMIME 2026 · Paper ID 306 · Presentation upcoming",
+    "venue": "7th ICMIME 2026 · Paper ID 306 · 10 December 2026 · RUET · Technical Session XI (Thermal Engineering)",
     "authors": "Subrata Paul; Nasim Ahmed; Zannatun Nayeem; Dewan Nafiul Islam Noor; Rakhi Rani Paul",
-    "role": "Fourth author; accepted, presentation and proceedings pending.",
+    "role": "Fourth author and presenter; presented at ICMIME 2026. Proceedings publication pending confirmation.",
     "summary": "Multi-task learning surrogate for fast thermo-hydraulic prediction and Pareto optimization of partially porous wavy channels.",
     "doi": "",
     "github": "",
@@ -750,4 +750,13 @@ window.PORTFOLIO_DATA = PORTFOLIO_DATA;
   d.publications.splice(3,0,...papers.filter(p=>!existing.has(p.title.trim().toLowerCase())));
   d.hero.highlights=[{value:"3",label:"Published papers"},{value:"7",label:"Accepted conference papers"},{value:"3.86",label:"B.Sc. CGPA / 4.00"}];
   d.education=d.education.filter(e=>!/secondary school certificate\s*\(ssc\)/i.test(e.degree));
+})();
+
+/* December 2026 conference milestones — confirmed presentation records. */
+(()=>{
+  const d=window.PORTFOLIO_DATA;
+  d.conferenceMilestones=[
+    {name:"ICRPSET 2026",fullName:"International Conference on Recent Progresses in Science, Engineering and Technology",date:"8–9 December 2026",location:"University of Rajshahi, Bangladesh",title:"Cross-Domain Action Recognition Under Synthetic Low-Light and Infrared-Like Degradation: A Comparative Benchmark of Spatio-Temporal Transformers and Recurrent Baselines",role:"First author and presenter",paperId:"295",supervisor:"Subrata Kumer Paul"},
+    {name:"ICMIME 2026",fullName:"7th International Conference on Mechanical, Industrial and Materials Engineering",date:"10 December 2026 (conference: 9–11 December)",location:"Rajshahi University of Engineering & Technology (RUET), Bangladesh",title:"ThermoFlow-MTL: A Multi-Task Learning Surrogate for Thermo-Hydraulic Optimization in Porous Wavy Channels",role:"Fourth author and presenter",paperId:"306",supervisor:"Subrata Kumer Paul",session:"Technical Session XI — Thermal Engineering"}
+  ];
 })();
