@@ -404,7 +404,7 @@
   }
 
 
-  // Render final metric values directly; avoid zero flash and frame-by-frame text reflow.
+  // Keep static metrics as fallback, then animate the values on first view.
   const renderMetrics=()=>{
     const el=$('#hero-metrics');if(!el)return;
     const rows=$$('.metric',el);
@@ -417,6 +417,42 @@
     }else{
       el.innerHTML=D.hero.highlights.map(x=>`<div class="metric"><strong data-count="${esc(x.value)}">${esc(x.value)}</strong><span>${esc(x.label)}</span></div>`).join('');
     }
+    // Animate only the three visible metric values, once per homepage load.
+    if(mq('(prefers-reduced-motion: reduce)').matches)return;
+    const counters=$$('strong[data-count]',el).map(node=>{
+      const raw=node.dataset.count;
+      return {node,raw,target:Number(raw),decimals:(raw.split('.')[1]||'').length};
+    }).filter(item=>Number.isFinite(item.target));
+    if(!counters.length)return;
+    let started=false;
+    const begin=()=>{
+      if(started)return;
+      started=true;
+      const duration=1100;
+      counters.forEach(({node,decimals})=>{
+        node.style.fontVariantNumeric='tabular-nums';
+        node.textContent=(0).toFixed(decimals);
+      });
+      const startTime=performance.now();
+      const frame=now=>{
+        const progress=Math.min(1,Math.max(0,(now-startTime)/duration));
+        const eased=1-Math.pow(1-progress,2);
+        counters.forEach(({node,target,decimals,raw})=>{
+          const next=progress===1?raw:(target*eased).toFixed(decimals);
+          if(node.textContent!==next)node.textContent=next;
+        });
+        if(progress<1)requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    };
+    if('IntersectionObserver' in window){
+      const observer=new IntersectionObserver(entries=>{
+        if(entries.some(entry=>entry.isIntersecting)){
+          observer.disconnect();begin();
+        }
+      },{threshold:.15});
+      observer.observe(el);
+    }else begin();
   };
 
   const renderMarquee=()=>{const el=$('#marquee-track');if(!el)return;const words=D.about.focusAreas;el.innerHTML=[...words,...words].map(x=>`<span>${esc(x)}</span>`).join('')};
