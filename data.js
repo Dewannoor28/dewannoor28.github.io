@@ -2,21 +2,21 @@ const PORTFOLIO_DATA = {
   site: {
     name: "Dewan Nafiul Islam Noor",
     shortName: "Dewan Noor",
-    title: "AI Researcher & Security Intern",
-    tagline: "AI Research • Mobile App Security Internship • Computer Vision",
+    title: "Research Assistant (RA) & AI/ML Researcher",
+    tagline: "Research Assistant at RUET • AI/ML Research • Computer Vision",
     location: "Bangladesh",
     email: "dewannoorcse13@gmail.com",
     phone: "+8801713593909",
     profileImage: "assets/images/profile-main.webp",
     cvFile: "assets/cv/Dewan_Nafiul_Islam_Noor_CV.pdf",
-    availability: "Currently doing AI/ML research and a mobile application security internship",
+    availability: "Currently working as a Research Assistant at RUET and pursuing AI/ML research",
     copyrightStartYear: 2026
   },
 
   hero: {
     eyebrow: "M.Sc. Student in CSE at RUET",
     headline: "Building intelligent systems for healthcare, vision and human-centered activity understanding.",
-    intro: "M.Sc. student in CSE at RUET, currently working across AI/ML research and mobile application security. My research focuses on Human Activity Recognition, Computer Vision and Healthcare AI, while my internship at Byte Capsule adds hands-on security experience.",
+    intro: "M.Sc. student in CSE at RUET and Research Assistant in the Department of Mechanical Engineering at RUET. My research focuses on Human Activity Recognition, Computer Vision, Healthcare AI and multimodal learning, with prior hands-on experience in mobile application security at Byte Capsule.",
     highlights: [
       { value: "3", label: "Published papers" },
       { value: "6", label: "Research outputs across published, presented and accepted stages" },
@@ -302,6 +302,24 @@ const PORTFOLIO_DATA = {
 
   experience: [
     {
+      "title": "Research Assistant (RA)",
+      "organization": "Department of Mechanical Engineering, Rajshahi University of Engineering & Technology (RUET)",
+      "location": "Rajshahi, Bangladesh",
+      "period": "01 December 2026 – Present (appointment through 31 May 2027)",
+      "type": "Funded Research Project",
+      "bullets": [
+        "Working on a funded research project titled “Multimodal Deep Learning for Predicting Occupational Health Risks Using Physiological and Workplace Data in the RMG Sector in Bangladesh.”",
+        "Contributing to literature review, research methodology, physiological and workplace data collection planning, and multimodal deep learning system design."
+      ],
+      "skills": [
+        "Multimodal Deep Learning",
+        "Occupational Health AI",
+        "Physiological Data",
+        "Research Methodology",
+        "Data Collection"
+      ]
+    },
+    {
       title: "Jr. Mobile Application Security Analyst (Intern)",
       organization: "Byte Capsule",
       location: "Remote",
@@ -309,8 +327,8 @@ const PORTFOLIO_DATA = {
       type: "Cybersecurity Internship",
       bullets: [
         "Selected for a remote mobile application security internship focused on supervised Android and iOS security assessment workflows.",
-        "Practice mobile application penetration-testing methodologies and security analysis using Frida, Objection, MobSF, JADX, Burp Suite and ADB within authorized scopes.",
-        "Document identified vulnerabilities, severity context and remediation-oriented findings while following professional reporting, confidentiality and responsible-disclosure practices."
+        "Practiced mobile application penetration-testing methodologies and security analysis using Frida, Objection, MobSF, JADX, Burp Suite and ADB within authorized scopes.",
+        "Documented identified vulnerabilities, severity context and remediation-oriented findings while following professional reporting, confidentiality and responsible-disclosure practices."
       ],
       skills: ["Mobile Application Security", "Android Security", "iOS Security", "Frida", "Objection", "MobSF", "JADX", "Burp Suite", "ADB", "Security Reporting"]
     },
