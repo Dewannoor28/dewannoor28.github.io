@@ -318,97 +318,40 @@
   socials('#hero-social',5); socials('#footer-social');
 
 
-  // v21: deterministic letter-by-letter hero typing.
-  const heroName = $('#hero-name');
-  const kineticEl = $('#kinetic-phrase');
-  const reducedMotion = mq('(prefers-reduced-motion: reduce)').matches;
-  const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
-
-  const appendTypedChar = (target, ch, accent=false) => {
-    if (ch === ' ') {
-      target.append(document.createTextNode('\u00A0'));
-      return;
-    }
-    const span = document.createElement('span');
-    span.className = 'typed-char' + (accent ? ' typed-accent' : '');
-    span.textContent = ch;
-    target.append(span);
-  };
-
-  const typeName = async () => {
-    if (!heroName) return;
-    const words = ['DEWAN','NAFIUL','ISLAM','NOOR'];
-    heroName.textContent = '';
-    heroName.classList.add('is-typing');
-
-    for (let w = 0; w < words.length; w++) {
-      const wordWrap = document.createElement('span');
-      wordWrap.className = 'typed-name-word' + (w === words.length - 1 ? ' typed-name-accent' : '');
-      heroName.append(wordWrap);
-
-      for (const ch of words[w]) {
-        appendTypedChar(wordWrap, ch, w === words.length - 1);
-        await sleep(72);
+  // Lightweight one-shot typing: reserve the final layout and reveal existing characters.
+  const animateHeroIntro=()=>{
+    if(page!=='home'||mq('(prefers-reduced-motion: reduce)').matches)return;
+    const name=$('#hero-name'), phrase=$('#kinetic-phrase');
+    if(!name)return;
+    let delay=90;
+    const reveal=(word,step)=>{
+      const value=word.textContent;
+      const fragment=document.createDocumentFragment();
+      for(const ch of value){
+        const span=document.createElement('span');
+        span.className='intro-type-char';
+        span.style.setProperty('--intro-type-delay',delay+'ms');
+        span.textContent=ch;
+        fragment.append(span);
+        delay+=step;
       }
-
-      if (w === 1) {
-        const br = document.createElement('br');
-        br.className = 'mobile-name-break';
-        heroName.append(br);
-      }
-      if (w < words.length - 1) {
-        heroName.append(document.createTextNode(' '));
-        await sleep(150);
-      }
-    }
-    heroName.classList.remove('is-typing');
-  };
-
-  const typeLine = async (text) => {
-    if (!kineticEl) return;
-    kineticEl.textContent = '';
-    kineticEl.classList.add('is-typing');
-    for (const ch of text) {
-      kineticEl.textContent += ch;
-      await sleep(42);
-    }
-    kineticEl.classList.remove('is-typing');
-  };
-
-  const eraseLine = async () => {
-    if (!kineticEl) return;
-    kineticEl.classList.add('is-typing');
-    while (kineticEl.textContent.length) {
-      kineticEl.textContent = kineticEl.textContent.slice(0, -1);
-      await sleep(16);
-    }
-    kineticEl.classList.remove('is-typing');
-  };
-
-  const typeCurrentWork = async () => {
-    if (!kineticEl) return;
-    const phrases = [
-      'AI/ML RESEARCH · HAR · COMPUTER VISION · HEALTHCARE AI',
-      'BYTE CAPSULE · MOBILE APPLICATION SECURITY INTERNSHIP'
-    ];
-    let phraseIndex = 0;
-    while (true) {
-      await typeLine(phrases[phraseIndex]);
-      await sleep(1800);
-      await eraseLine();
-      await sleep(220);
-      phraseIndex = (phraseIndex + 1) % phrases.length;
+      word.replaceChildren(fragment);
+    };
+    $$('.typed-name-word',name).forEach(word=>{reveal(word,65);delay+=85;});
+    if(phrase){
+      delay+=120;
+      const words=phrase.textContent.trim().split(/\s+/);
+      const fragment=document.createDocumentFragment();
+      words.forEach((value,i)=>{
+        if(i)fragment.append(document.createTextNode(' '));
+        const word=document.createElement('span');
+        word.className='intro-type-word';word.textContent=value;
+        reveal(word,30);fragment.append(word);delay+=20;
+      });
+      phrase.replaceChildren(fragment);
     }
   };
-
-  const startHeroTyping = async () => {
-    if (page !== 'home') return;
-    await typeName();
-    await sleep(280);
-    typeCurrentWork();
-  };
-
-  // Preserve the complete static hero text; avoid continuous typing/layout shifts.
+  animateHeroIntro();
 
   const renderMetrics=()=>{const el=$('#hero-metrics');if(!el)return;el.innerHTML=D.hero.highlights.map(x=>`<div class="metric"><strong data-count="${esc(x.value)}">0</strong><span>${esc(x.label)}</span></div>`).join('');const animate=n=>{const raw=n.dataset.count,target=parseFloat(raw);if(Number.isNaN(target)){n.textContent=raw;return}const dur=900,t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/dur),v=target*p;n.textContent=raw.includes('.')?v.toFixed(2):Math.round(v);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};if(!('IntersectionObserver' in window)){ $$('[data-count]').forEach(animate); return; }const counterIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;animate(e.target);counterIO.unobserve(e.target)}),{threshold:.5});$$('[data-count]').forEach(x=>counterIO.observe(x))};
 

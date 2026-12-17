@@ -252,3 +252,11 @@ body[data-page="home"] .kinetic-phrase,body[data-page="home"] .accent-word{
  transition:transform .16s ease-out,border-color .16s ease-out,background-color .16s ease-out,color .16s ease-out!important
 }
 @media(prefers-reduced-motion:reduce){.photo-reel-track,.journey-track,.journey-strip{transition:none!important}}
+
+/* One-shot letter-by-letter hero introduction; no layout-changing timers. */
+body[data-page="home"] .intro-type-word{display:inline-block;white-space:nowrap}
+body[data-page="home"] .intro-type-char{
+  opacity:1;animation:portfolioIntroType 1ms steps(1,end) var(--intro-type-delay,0ms) backwards;
+}
+@keyframes portfolioIntroType{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){body[data-page="home"] .intro-type-char{animation:none!important;opacity:1!important}}
