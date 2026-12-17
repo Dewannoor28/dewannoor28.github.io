@@ -328,3 +328,26 @@ body[data-page="home"] .hero-reveal{
 @media(prefers-reduced-motion:reduce){
   body[data-page="home"] .hero-reveal{animation:none!important}
 }
+
+/* About section only: keep inline code tokens together and align both columns at the top. */
+body[data-page="home"] #about .about-grid{
+  align-items:start;
+  grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);
+}
+body[data-page="home"] #about .about-code,
+body[data-page="home"] #about .about-prose{
+  display:block;
+  height:auto;
+  min-width:0;
+  align-self:start;
+}
+body[data-page="home"] #about .about-code{
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+body[data-page="home"] #about .about-prose > p:first-child{
+  margin-top:0;
+}
+@media(max-width:980px){
+  body[data-page="home"] #about .about-grid{grid-template-columns:minmax(0,1fr)}
+}
