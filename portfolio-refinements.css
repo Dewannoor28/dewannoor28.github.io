@@ -219,3 +219,36 @@ body[data-page="home"] #leadership-grid>.media-card h3{font-size:1.05rem;line-he
 .conference-certificate-card img{object-fit:contain;background:var(--panel2)}
 @media(max-width:900px){.conference-milestone-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.conference-milestone-grid{grid-template-columns:1fr}}
+
+/* Performance pass: retain layout, colors and static decoration; avoid persistent repaint. */
+.progress{width:100%;transform:scaleX(0);transform-origin:left center;transition:none!important;pointer-events:none}
+.bg-grid,.bg-grid::before,.bg-grid::after,.ambient-orbs i,.hero::before,
+.orbit,.brand-accent,.eyebrow,.section-title,.page-hero h1,
+body[data-page="home"] .portrait-card,.floating-code,
+.git-timeline,.git-timeline::before,.git-item::before,.git-item::after,
+.stack-json,.stack-json::after,.skill-box::before,.section-tag::after,
+.card::after,.media-card::after,.education-card::after,.achievement-card::after,.skill-box::after,
+.project-card::before,.contact-shell::after,.status-code-card,.status-code-card::before,
+.current-focus-card,.current-focus-card::after,.live-dot,.research-active,.internship-active,
+body[data-page="home"] .now-dot,body[data-page="home"] .hero-now-card,
+body[data-page="home"] .accent-word{
+ animation:none!important;will-change:auto!important
+}
+.bg-grid::before,.bg-grid::after,.hero::before{filter:none!important}
+.site-header,.site-header.scrolled{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:var(--bg)!important}
+.card,.media-card,.skill-box,.metric-row,.hero-now-card,.current-focus-card,.icon-btn,.menu-btn,.btn.ghost,.photo-reel-card figcaption{
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important
+}
+body[data-page] .reveal,body[data-page] .stagger,body[data-page] .stagger>*,
+body[data-page] .clean-reveal-ready,body[data-page] .motion-ready,body[data-page] .scroll-seq-ready{
+ opacity:1!important;transform:none!important;filter:none!important;animation:none!important;will-change:auto!important
+}
+body[data-page="home"] .kinetic-name,body[data-page="home"] .kinetic-name .typed-name-word,
+body[data-page="home"] .kinetic-phrase,body[data-page="home"] .accent-word{
+ opacity:1!important;visibility:visible!important;transform:none!important;animation:none!important
+}
+.photo-reel-track,.journey-track,.journey-strip{animation:none!important;transition:transform .32s ease-out!important}
+.card,.media-card,.skill-box,.gallery-v9-card,.btn,.research-row,.project-card{
+ transition:transform .16s ease-out,border-color .16s ease-out,background-color .16s ease-out,color .16s ease-out!important
+}
+@media(prefers-reduced-motion:reduce){.photo-reel-track,.journey-track,.journey-strip{transition:none!important}}
