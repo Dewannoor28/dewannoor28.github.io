@@ -87,6 +87,15 @@
       paragraphs.slice(1).forEach(p=>p.remove());
     });
   }
+  function conferenceMilestones(){
+    const page=document.body.dataset.page;
+    if(!['home','research'].includes(page)||!D.conferenceMilestones?.length||$('#conference-milestones'))return;
+    const main=$('main');if(!main)return;
+    const section=document.createElement('section');section.className='section';section.id='conference-milestones';
+    section.innerHTML='<div class="container"><div class="section-head"><div><div class="section-tag">DECEMBER 2026 / RESEARCH</div><h2 class="section-title">Recent academic <em>milestones.</em></h2></div><p class="section-lead">Selected international conference presentations.</p></div><div class="conference-milestone-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px">'+D.conferenceMilestones.map(m=>'<article class="recent-accepted-panel" style="margin:0;min-width:0"><h3>'+esc(m.name)+' <span>Presented</span></h3><p>'+esc(m.fullName)+'</p><p><small>'+esc(m.date)+' · '+esc(m.location)+'</small></p><a class="new-paper-link" href="publication.html?id='+encodeURIComponent(slug(m.title))+'"><span>Paper '+esc(m.paperId)+' · '+esc(m.role)+'</span><strong>'+esc(m.title)+'</strong><small>Accepted &amp; Presented</small></a>'+(m.session?'<p><small>'+esc(m.session)+'</small></p>':'')+'<p><small>Research supervisor: '+esc(m.supervisor)+'</small></p><div class="actions"><a class="btn ghost" href="publication.html?id='+encodeURIComponent(slug(m.title))+'">Paper details</a></div></article>').join('')+'</div></div>';
+    const anchor=page==='home'?$('#publication-list')?.closest('section'):$('.page-hero',main);
+    if(anchor)anchor.after(section);else main.appendChild(section);
+  }
   function gallCategory(x){
     const txt=((x.title||x.organization||'')+' '+(x.image||'')).toLowerCase();
     if(/award|recognition|dean|crest/.test(txt))return 'Awards & Recognition';
@@ -189,7 +198,7 @@
     target.innerHTML=items.map(x=>'<article><small>'+esc(x.period)+' · '+esc(x.organization)+'</small><h3>'+esc(x.name)+'</h3><p>'+esc(x.detail)+'</p></article>').join('');
   }
   function init(){
-    nav();skillCards();enhanceResearch();pubLinks();homePapers();gallery();leadership();
+    nav();skillCards();enhanceResearch();pubLinks();homePapers();conferenceMilestones();gallery();leadership();
     const list=$('#publication-list');
     if(list && 'MutationObserver' in window){new MutationObserver(()=>pubLinks()).observe(list,{childList:true,subtree:true});}
   }
