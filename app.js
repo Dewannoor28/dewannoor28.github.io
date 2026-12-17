@@ -239,30 +239,28 @@
   document.addEventListener('click', e => { if(mobileNav?.classList.contains('open') && !mobileNav.contains(e.target) && e.target !== menuBtn) setMenu(false); });
   addEventListener('resize', () => { if(innerWidth > 980) setMenu(false); }, {passive:true});
 
-  // Header + progress
-  const onScroll = () => {
-    $('.site-header')?.classList.toggle('scrolled', scrollY > 18);
-    const h = document.documentElement.scrollHeight - innerHeight;
-    const pct = h > 0 ? (scrollY / h) * 100 : 0;
-    const bar = $('.progress'); if(bar) bar.style.width = pct + '%';
+  // Scroll updates: one compositor-friendly progress update per animation frame.
+  const header=$('.site-header'), progress=$('.progress');
+  let scrollQueued=false, maxScroll=0, wasScrolled=null;
+  const measureScroll=()=>{maxScroll=Math.max(0,document.documentElement.scrollHeight-innerHeight);};
+  const paintScroll=()=>{
+    scrollQueued=false;
+    const y=scrollY, scrolled=y>18;
+    if(scrolled!==wasScrolled){header?.classList.toggle('scrolled',scrolled);wasScrolled=scrolled;}
+    if(progress)progress.style.transform='scaleX('+Math.min(1,Math.max(0,maxScroll?y/maxScroll:0))+')';
   };
-  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  const onScroll=()=>{if(!scrollQueued){scrollQueued=true;requestAnimationFrame(paintScroll);}};
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',()=>{measureScroll();onScroll();},{passive:true});
+  addEventListener('load',()=>{measureScroll();onScroll();},{once:true});
+  if('ResizeObserver' in window){const ro=new ResizeObserver(()=>{measureScroll();onScroll();});ro.observe(document.body);}
+  measureScroll();onScroll();
 
   // Active page nav
   $$('[data-nav]').forEach(a => { if(a.dataset.nav === page) a.classList.add('active'); });
 
-  // Cursor
-  if (mq('(pointer:fine)').matches) {
-    const c = $('.cursor'), d = $('.cursor-dot');
-    addEventListener('mousemove', e => { if(c){c.style.left=e.clientX+'px';c.style.top=e.clientY+'px'} if(d){d.style.left=e.clientX+'px';d.style.top=e.clientY+'px'} });
-    $$('a,button,.gallery-item,.card').forEach(el => { el.addEventListener('mouseenter',()=>c?.classList.add('hover')); el.addEventListener('mouseleave',()=>c?.classList.remove('hover')); });
-  }
-
-  // Reveal animations
-  const io = ('IntersectionObserver' in window)
-    ? new IntersectionObserver(entries => entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } }), {threshold:.12})
-    : { observe(el){ el.classList.add('visible'); }, unobserve(){} };
-  $$('.reveal,.stagger').forEach(el => io.observe(el));
+  // Native pointer and immediately visible content avoid layout work and scroll reveal delays.
+  $$('.reveal,.stagger').forEach(el=>el.classList.add('visible'));
 
   // Command palette
   const commands = [
@@ -410,7 +408,7 @@
     typeCurrentWork();
   };
 
-  startHeroTyping();
+  // Preserve the complete static hero text; avoid continuous typing/layout shifts.
 
   const renderMetrics=()=>{const el=$('#hero-metrics');if(!el)return;el.innerHTML=D.hero.highlights.map(x=>`<div class="metric"><strong data-count="${esc(x.value)}">0</strong><span>${esc(x.label)}</span></div>`).join('');const animate=n=>{const raw=n.dataset.count,target=parseFloat(raw);if(Number.isNaN(target)){n.textContent=raw;return}const dur=900,t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/dur),v=target*p;n.textContent=raw.includes('.')?v.toFixed(2):Math.round(v);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};if(!('IntersectionObserver' in window)){ $$('[data-count]').forEach(animate); return; }const counterIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;animate(e.target);counterIO.unobserve(e.target)}),{threshold:.5});$$('[data-count]').forEach(x=>counterIO.observe(x))};
 
@@ -438,7 +436,8 @@
       if(count) count.textContent=`${index+1} / ${cards.length}`;
     };
     const stop=()=>{if(timer){clearInterval(timer);timer=null;}};
-    const start=()=>{if(cards.length<2)return;stop();timer=setInterval(()=>{index=(index+1)%cards.length;update();},5200);};
+    let inView=false;
+    const start=()=>{if(cards.length<2||!inView||document.hidden||mq('(prefers-reduced-motion: reduce)').matches||viewport.matches(':hover')||viewport.contains(document.activeElement))return;stop();timer=setInterval(()=>{index=(index+1)%cards.length;update();},5200);};
     const go=step=>{index=(index+step+cards.length)%cards.length;update();stop();start();};
 
     prev?.addEventListener('click',()=>go(-1));
@@ -462,7 +461,13 @@
     document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
 
     update();
-    start();
+    if('IntersectionObserver' in window){
+      const sliderObserver=new IntersectionObserver(entries=>{
+        inView=entries[0].isIntersecting;
+        if(inView)start();else stop();
+      },{threshold:.2});
+      sliderObserver.observe(viewport);
+    }else{inView=true;start();}
   };
 
   const renderPhotoReel=()=>{const el=$('#photo-reel-track');if(!el)return;const list=D.photoReel||[];el.innerHTML=list.map((x,i)=>`<figure class="photo-reel-card" aria-hidden="${i===0?'false':'true'}"><img src="${esc(x.image)}" alt="${esc(x.title)}" loading="${i===0?'eager':'lazy'}" decoding="async" fetchpriority="${i===0?'high':'low'}"><figcaption>${esc(x.title)}</figcaption></figure>`).join('')};
@@ -483,7 +488,8 @@
     };
     const go=step=>{index=(index+step+cards.length)%cards.length;update();restart();};
     const stop=()=>{if(timer){clearInterval(timer);timer=null;}};
-    const start=()=>{if(cards.length<2)return;stop();timer=setInterval(()=>{index=(index+1)%cards.length;update();},4200);};
+    let inView=false;
+    const start=()=>{if(cards.length<2||!inView||document.hidden||mq('(prefers-reduced-motion: reduce)').matches||viewport.matches(':hover')||viewport.contains(document.activeElement))return;stop();timer=setInterval(()=>{index=(index+1)%cards.length;update();},4200);};
     const restart=()=>{stop();start();};
 
     prev?.addEventListener('click',()=>go(-1));
@@ -498,7 +504,13 @@
     document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
 
     update();
-    start();
+    if('IntersectionObserver' in window){
+      const sliderObserver=new IntersectionObserver(entries=>{
+        inView=entries[0].isIntersecting;
+        if(inView)start();else stop();
+      },{threshold:.2});
+      sliderObserver.observe(viewport);
+    }else{inView=true;start();}
   };
   const renderGallery=()=>{const el=$('#gallery-grid');if(!el)return;el.innerHTML=D.gallery.map((x,i)=>`<figure class="gallery-item" data-img="${esc(x.image)}" data-title="${esc(x.title)}"><img src="${esc(x.image)}" alt="${esc(x.title)}" loading="${page==='achievements'&&i<2?'eager':'lazy'}" decoding="async" fetchpriority="${page==='achievements'&&i===0?'high':'auto'}"><figcaption class="gallery-caption"><span>${esc(x.category)}</span><h4>${esc(x.title)}</h4></figcaption></figure>`).join('');$$('.gallery-item').forEach(it=>it.addEventListener('click',()=>{const m=$('#image-modal');$('#modal-image').src=it.dataset.img;$('#modal-image').alt=it.dataset.title;m?.classList.add('open')}))};
   $('#modal-close')?.addEventListener('click',()=>$('#image-modal')?.classList.remove('open'));$('#image-modal')?.addEventListener('click',e=>{if(e.target.id==='image-modal')e.currentTarget.classList.remove('open')});
@@ -524,19 +536,14 @@
     items.forEach(el=>{if(!el.classList.contains('motion-ready')){el.classList.add('motion-ready');itemIO.observe(el)}});
   };
 
-  // Subtle developer-style motion
-  $$('.portrait-card,.card').forEach(el=>{
-    el.addEventListener('mousemove',e=>{if(!mq('(pointer:fine)').matches)return;const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(900px) rotateX(${-y*3}deg) rotateY(${x*4}deg) translateY(-2px)`});
-    el.addEventListener('mouseleave',()=>el.style.transform='');
-  });
-  $$('.btn').forEach(el=>{el.addEventListener('mousemove',e=>{if(!mq('(pointer:fine)').matches)return;const r=el.getBoundingClientRect();el.style.translate=`${(e.clientX-r.left-r.width/2)*.05}px ${(e.clientY-r.top-r.height/2)*.06}px`});el.addEventListener('mouseleave',()=>el.style.translate='0 0')});
+  // Hover effects use CSS only; no per-pointer layout reads.
 
   // Home
   if(page==='home'){
     $('#hero-intro') && ($('#hero-intro').textContent=D.hero.intro);
     // Photo embedded in index.html is the failsafe; use assets path only after it loads.
     const heroPhoto=$('#profile-image');
-    if(heroPhoto && D.site.profileImage){
+    if(heroPhoto && D.site.profileImage && heroPhoto.getAttribute('src')!==D.site.profileImage){
       const safeEmbeddedPhoto=heroPhoto.src;
       heroPhoto.addEventListener('error',()=>{if(heroPhoto.src!==safeEmbeddedPhoto) heroPhoto.src=safeEmbeddedPhoto;});
       const fullPhoto=new Image();
@@ -562,136 +569,10 @@
   if(page==='experience'){renderExperience()}
   if(page==='education'){renderEducation();renderSkills()}
   if(page==='achievements'){renderAchievements();renderLeadership();renderGallery()}
-  protectOwnName();
+  if(activeLanguage!=='en')protectOwnName();
   setupLanguageSwitcher();
 
-  // v39: optimized blur-free scroll reveal for desktop, tablet and mobile.
-  const setupCleanScrollReveal=()=>{
-    if(mq('(prefers-reduced-motion: reduce)').matches) return;
-
-    const selector=[
-      '.section-head',
-      '.about-code',
-      '.about-prose',
-      '.research-row',
-      '.project-card',
-      '.publication',
-      '.skill-box',
-      '.education-card',
-      '.git-item',
-      '.leadership-grid>.media-card',
-      '.achievement-grid>.media-card',
-      '.photo-reel',
-      '.journey-slider',
-      '.gallery-item',
-      '.terminal',
-      '.contact-shell',
-      '.metric'
-    ].join(',');
-
-    const targets=[];
-    $$('main > section:not(.hero)').forEach(section=>{
-      const items=$$(selector,section);
-      items.forEach((el,i)=>{
-        if(el.dataset.cleanRevealBound==='1') return;
-        el.dataset.cleanRevealBound='1';
-        el.style.setProperty('--clean-reveal-delay', Math.min(i,4)*45+'ms');
-        el.classList.add('clean-reveal-ready');
-        targets.push(el);
-      });
-    });
-
-    if(!targets.length) return;
-
-    const revealNow=el=>{
-      if(el.classList.contains('clean-reveal-in')) return;
-      el.classList.add('clean-reveal-in');
-      setTimeout(()=>el.classList.add('clean-reveal-done'),620);
-    };
-
-    if(!('IntersectionObserver' in window)){
-      targets.forEach(revealNow);
-      return;
-    }
-
-    const cleanIO=new IntersectionObserver(entries=>{
-      entries.forEach(entry=>{
-        if(!entry.isIntersecting) return;
-        revealNow(entry.target);
-        cleanIO.unobserve(entry.target);
-      });
-    },{
-      threshold:.03,
-      rootMargin:'0px 0px -3% 0px'
-    });
-
-    targets.forEach(el=>{
-      const r=el.getBoundingClientRect();
-      if(r.top < innerHeight*.9 && r.bottom > 0) revealNow(el);
-      else cleanIO.observe(el);
-    });
-
-    // One-shot lifecycle checks only; no continuous scroll scanning.
-    const rescue=()=>{
-      targets.forEach(el=>{
-        if(el.classList.contains('clean-reveal-in')) return;
-        const r=el.getBoundingClientRect();
-        if(r.top < innerHeight*.98 && r.bottom > -80) revealNow(el);
-      });
-    };
-    addEventListener('resize',rescue,{passive:true});
-    addEventListener('orientationchange',()=>setTimeout(rescue,160),{passive:true});
-    addEventListener('pageshow',()=>setTimeout(rescue,120),{once:true});
-    setTimeout(rescue,900);
-  };
-
-  // v28: scroll-triggered sequence. Content remains visible unless this JS successfully activates it.
-  const setupScrollSequence=()=>{
-    return;
-    const sections=$$('main > section:not(.hero)');
-    const selector='.section-head,.research-row,.project-card,.publication,.skill-box,.education-card,.leadership-grid>.media-card,.achievement-grid>.media-card,.photo-reel,.journey-slider,.gallery-item,.contact-shell,.metric';
-    const targets=[];
-    sections.forEach(section=>{
-      const items=$$(selector,section);
-      items.forEach((el,i)=>{
-        el.style.setProperty('--scroll-delay', Math.min(i,8)*85+'ms');
-        el.classList.add('scroll-seq-ready');
-        targets.push(el);
-      });
-    });
-    if(!targets.length)return;
-    if(!('IntersectionObserver' in window)){
-      targets.forEach(el=>el.classList.add('scroll-seq-in'));
-      return;
-    }
-    const seqIO=new IntersectionObserver(entries=>{
-      entries.forEach(entry=>{
-        if(!entry.isIntersecting)return;
-        entry.target.classList.add('scroll-seq-in');
-        seqIO.unobserve(entry.target);
-      });
-    },{threshold:.12,rootMargin:'0px 0px -7% 0px'});
-    targets.forEach(el=>{
-      const r=el.getBoundingClientRect();
-      if(r.top < innerHeight*.94 && r.bottom > 0) el.classList.add('scroll-seq-in');
-      else seqIO.observe(el);
-    });
-  };
-
-  const activateRevealFailSafe=()=>{
-    const targets=$$('.reveal,.stagger');
-    targets.forEach(el=>{
-      const r=el.getBoundingClientRect();
-      if(r.top < innerHeight*1.15 && r.bottom > -80) el.classList.add('visible');
-      else io.observe(el);
-    });
-    // Never leave content invisible if IntersectionObserver is delayed/buggy (notably some Safari layouts).
-    setTimeout(()=>{
-      $$('.reveal,.stagger').forEach(el=>el.classList.add('visible'));
-      $$('.motion-ready:not(.motion-in)').forEach(el=>el.classList.add('motion-in'));
-    },1800);
-  };
-  requestAnimationFrame(()=>{setupCleanScrollReveal();activateRevealFailSafe();});
+  // Content is rendered without delayed reveal effects.
 
   if(page==='project-detail'){
     const id=new URLSearchParams(location.search).get('id');const p=D.projects.find(x=>slug(x.title)===id)||D.projects[0];
@@ -707,8 +588,5 @@
     $('#detail-related').innerHTML=related?`<h3>Related project</h3><p>${esc(related.title)}</p><a class="btn ghost" href="project.html?id=${encodeURIComponent(slug(related.title))}">Open project →</a>`:'<h3>Research index</h3><p>Browse the full publication record and connected research themes.</p><a class="btn ghost" href="publications.html">All publications →</a>';
   }
 
-  queueMicrotask(()=>{
-    protectOwnName();
-    if(activeLanguage!=='en')applyGoogleLanguage(activeLanguage);
-  });
+  if(activeLanguage!=='en')queueMicrotask(()=>applyGoogleLanguage(activeLanguage));
 })();
