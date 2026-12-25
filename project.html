@@ -1,5 +1,24 @@
 <!DOCTYPE html>
-<html data-theme="light" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><meta content="#f7f8fc" name="theme-color"/><meta content="light dark" name="color-scheme"/><title>Project — Dewan Nafiul Islam Noor</title><meta content="Project case study from Dewan Nafiul Islam Noor portfolio." name="description"/><meta content="Project — Dewan Nafiul Islam Noor" property="og:title"/><meta content="Project case study from Dewan Nafiul Islam Noor portfolio." property="og:description"/><meta content="https://dewannoor28.github.io/assets/images/og-card.jpg" property="og:image"/><link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png"/><link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16x16.png"/><link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png"/><link rel="manifest" href="site.webmanifest"/><link rel="shortcut icon" href="favicon.ico"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/><link href="styles.css?v=41" rel="stylesheet"/><link rel="stylesheet" href="portfolio-refinements.css?v=20261217-alignment"/></head><body data-page="project-detail">
+<html data-theme="light" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><meta content="#f7f8fc" name="theme-color"/><meta content="light dark" name="color-scheme"/><title>Project — Dewan Nafiul Islam Noor</title><meta content="Project case study from Dewan Nafiul Islam Noor portfolio." name="description"/><meta content="Project — Dewan Nafiul Islam Noor" property="og:title"/><meta content="Project case study from Dewan Nafiul Islam Noor portfolio." property="og:description"/><meta content="https://dewannoor28.github.io/assets/images/og-card.jpg" property="og:image"/><link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png"/><link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16x16.png"/><link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png"/><link rel="manifest" href="site.webmanifest"/><link rel="shortcut icon" href="favicon.ico"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/><link href="styles.css?v=41" rel="stylesheet"/><link rel="stylesheet" href="portfolio-refinements.css?v=20261217-alignment"/>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const id = new URLSearchParams(location.search).get('id');
+  const slug = s=>s.toLowerCase().normalize('NFKD').replace(/[–—]/g,'-').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  const item = window.PORTFOLIO_DATA?.projects.find(entry => slug(entry.title) === id);
+  if (!item) return;
+  const canonical = document.createElement('link');
+  canonical.rel = 'canonical';
+  canonical.href = 'https://dewannoor28.github.io/project.html?id=' + encodeURIComponent(id);
+  document.head.append(canonical);
+  const title = item.title + ' — Dewan Nafiul Islam Noor';
+  document.title = title;
+  const description = (item.description || title).slice(0, 200);
+  document.querySelector('meta[name="description"]').content = description;
+  document.querySelector('meta[property="og:title"]').content = title;
+  document.querySelector('meta[property="og:description"]').content = description;
+});
+</script>
+</head><body data-page="project-detail">
 <div class="progress"></div><div class="bg-grid"></div><canvas id="code-canvas"></canvas><div class="noise"></div>
 <div class="cursor"></div><div class="cursor-dot"></div>
 <header class="site-header"><div class="container nav">
